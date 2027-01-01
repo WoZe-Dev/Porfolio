@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 255, 255, 255;
+  --background-end-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+/* Dark mode global - appliqué via la classe .dark sur <html> (ThemeContext) */
+html.dark body {
+  background-color: #0a0a0a;
+  color: #f0f0f0;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+.justify-between{
+  max-width: 57rem
+}
+
+.back-tags {
+  background-color: rgb(0 0 0);
+  color: white !important;
+}
+
+.py-8 {
+  padding-top: 9rem;
+}
+
+.space-y-4 > :not([hidden]) ~ :not([hidden]){
+  margin-top: calc(28px* calc(1 - var(--tw-space-y-reverse))) !important;
+}
+
+.about-full{
+  max-width: 57rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.rounded-full{
+  border-radius: inherit;
+}
+
+.dark\:bg-neutral-800:is(.dark *){
+
+  background-color: rgb(0 0 0) !important;
+  border-color: rgb(23 23 23 / var(--tw-border-opacity)) !important;
+  --tw-border-opacity: 1 !important;
+  padding-top: 1.75rem !important;
+  padding-bottom: 1.75rem !important;
+
+}
+
+.brightness-\[0\.7\]{
+  background-color: white;
+    border-radius: 1rem !important;
+    width: 30rem;
+    height: 8rem;
+}
+
+.dark\:block:is(.dark *){
+  background: white;
+    border-radius: 1.0rem;
+    border-color: black;
+}
+
+.dark\:bg-neutral-801:is(.dark *){
+  border-width: 0.1em !important;
+
+  background-color: rgb(0 0 0) !important;
+  border-color: rgb(23 23 23 / var(--tw-border-opacity)) !important;
+  --tw-border-opacity: 1 !important;
+  padding-top: 1.75rem !important;
+  padding-bottom: 1.75rem !important;
+  border-radius: 0.75rem;
+  color: white;
+
+}
+
+.footer1{
+  max-width: 58rem !important;
+}
+
+.gap-44{
+  gap: 0rem;
+}
+
+.gap-44{
+  gap: 1rem;
+}
+
+.h-screen{
+  height: auto;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+}
+
+/* .grid-cols-5 desktop offset supprimé (CardStack désormais col-span-3) */
+
+/* Texte vertical pour la carte Last.fm (colonne étroite 1/6) */
+.side-textt {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* ── Mobile responsive - zone sociale ── */
+@media (max-width: 767px) {
+  /* Social items : empilement vertical sur mobile */
+  .wobble-social-row {
+    flex-direction: column !important;
+  }
+  /* Letterboxd prend toute la largeur */
+  .wobble-social-row > .w-24 {
+    width: 100% !important;
+    height: 5rem;
+  }
+}
+
