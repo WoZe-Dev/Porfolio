@@ -1,4 +1,4 @@
-// /var/www/woze/Porfolio/Porfolio-master/my-porforlio/ecosystem.config.js
+// /var/www/woze/Porfolio/ecosystem.config.js
 module.exports = {
   apps : [{
     name: 'porforlio',
