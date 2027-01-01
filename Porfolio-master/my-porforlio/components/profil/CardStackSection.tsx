@@ -14,15 +14,17 @@ const CARDS = [
     name: "Ilia Choumitzky",
     designation: "Développeur Full-Stack",
     content: (
-      <p className="text-sm text-neutral-700 dark:text-neutral-200">
-        ⚠️ Recherche une <Highlight>Alternance</Highlight> pour ma{" "}
-        5ème année en <Highlight>MASTER</Highlight> ⚠️
-        <br />
-        <br />
-        Étudiant en 4ᵉ année d&apos;ingénierie du web en alternance chez Tricycle Environnement,
-        je recherche une entreprise pour achever ma dernière année en Master,
-        en vue d&apos;une continuité au sein de l&apos;entreprise.
-      </p>
+      <>
+        <h2 className="mb-3 text-lg font-bold leading-snug text-neutral-900 dark:text-white">
+          À la recherche d&apos;un poste de{" "}
+          <span className="whitespace-nowrap"><Highlight>Développeur Full-Stack</Highlight></span>
+        </h2>
+        <ul className="list-disc space-y-1 pl-5 text-sm text-neutral-700 marker:text-emerald-600 dark:text-neutral-200">
+          <li><strong>Diplôme :</strong> Master développeur Full-Stack</li>
+          <li><strong>Compétences :</strong> front-end, back-end et SQL</li>
+          <li><strong>Expérience :</strong> alternance chez Tricycle Environnement</li>
+        </ul>
+      </>
     ),
   },
   {
@@ -49,22 +51,44 @@ const CARDS = [
   },
   {
     id: 3,
-    name: "Nouveautés PHP 9.0",
+    name: "Nouveautés PHP 8.6",
     content: (
-      <p className="text-sm text-neutral-700 dark:text-neutral-200">
-        Un premier aperçu des nouvelles fonctionnalités de{" "}
-        <Highlight>PHP 9.0</Highlight>
-        <br />
-        <br />
-        PHP 9.0 introduit plusieurs améliorations : meilleur comportement
-        d&apos;incrémentation/décrémentation, gestion des erreurs de désérialisation,
-        signatures de fonctions simplifiées, règles de création de tableaux plus strictes…{" "}
-        <a href="https://benjamincrozat.com/php-90?ref=dailydev"
-           className="mt-4 inline-block text-emerald-600 hover:underline"
+      <>
+        <h2 className="mb-3 text-lg font-bold leading-snug text-neutral-900 dark:text-white">
+          <Highlight>PHP 8.6</Highlight> est disponible
+        </h2>
+        <ul className="list-disc space-y-1 pl-5 text-sm text-neutral-700 marker:text-emerald-600 dark:text-neutral-200">
+          <li>Application partielle de fonctions</li>
+          <li>Nouvelle classe Duration et fonction clamp()</li>
+          <li>API de polling pour les flux</li>
+        </ul>
+        <a href="https://www.php.net/releases/8.6/fr.php"
+           className="mt-2 inline-block text-sm text-emerald-600 hover:underline"
            target="_blank" rel="noopener noreferrer">
-          Lire l&apos;article
+          Lire l&apos;annonce
         </a>
-      </p>
+      </>
+    ),
+  },
+  {
+    id: 4,
+    name: "Nouveautés TypeScript 7",
+    content: (
+      <>
+        <h2 className="mb-3 text-lg font-bold leading-snug text-neutral-900 dark:text-white">
+          <Highlight>TypeScript 7</Highlight> est disponible
+        </h2>
+        <ul className="list-disc space-y-1 pl-5 text-sm text-neutral-700 marker:text-emerald-600 dark:text-neutral-200">
+          <li>Compilateur réécrit en Go</li>
+          <li>Builds complets environ 10 fois plus rapides</li>
+          <li>Vérification des types en parallèle</li>
+        </ul>
+        <a href="https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/"
+           className="mt-2 inline-block text-sm text-emerald-600 hover:underline"
+           target="_blank" rel="noopener noreferrer">
+          Lire l&apos;annonce
+        </a>
+      </>
     ),
   },
 ];

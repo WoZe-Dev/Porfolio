@@ -29,27 +29,18 @@ function Navbar({ className }: { className?: string }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
-    if (isMenuOpen) {
-      document.body.style.overflow = "hidden";
-      document.body.style.position = "fixed";
-      document.body.style.width = "100%";
-    } else {
-      document.body.style.overflow = "";
-      document.body.style.position = "";
-      document.body.style.width = "";
-    }
+    // Pas de position "fixed" ici : elle ferait remonter la page tout en haut
+    document.body.style.overflow = isMenuOpen ? "hidden" : "";
 
     return () => {
       document.body.style.overflow = "";
-      document.body.style.position = "";
-      document.body.style.width = "";
     };
   }, [isMenuOpen]);
 
   const menuItems = [
     { name: "Home", href: "/", icon: Home },
     { name: "Projects", href: "/projects", icon: FolderGit2 },
-    { name: "Blog", href: "/blog", icon: ScrollText },
+    { name: "Études de cas", href: "/etudes-de-cas", icon: ScrollText },
     { name: "Experience", href: "/experience", icon: Briefcase },
   ];
 
@@ -64,10 +55,7 @@ function Navbar({ className }: { className?: string }) {
         >
           <a href="/" className="flex items-center">
             <span
-              className={cn(
-                "logo-script",
-                theme === "dark" ? "text-white" : "text-gray-900"
-              )}
+              className="logo-script text-gray-900 dark:text-white"
             >
               IliaC.
             </span>
@@ -175,7 +163,7 @@ function Navbar({ className }: { className?: string }) {
 
           <div className="p-4 border-t border-gray-200/50 dark:border-gray-700/50">
             <a
-              href="https://github.com"
+              href="https://github.com/WoZe-Dev"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center space-x-3 px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100/50 dark:hover:bg-gray-800/50 rounded-lg backdrop-blur-sm"

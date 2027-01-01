@@ -5,8 +5,8 @@ import Image from "next/image";
 
 const WORDS = [
   "Développeur Full-Stack",
-  "Étudiant en Master",
-  "Cherche une Alternance 🔍",
+  "Diplômé d'un Master",
+  "Cherche un poste 🔍",
 ];
 
 export default function HeroSection() {
@@ -45,7 +45,7 @@ export default function HeroSection() {
   return (
     <section className="profil-hero">
       <div className="profil-hero-left relative">
-        {/* Avatar mobile — centré, pleine largeur, opacity 0.1 */}
+        {/* Avatar mobile - centré, pleine largeur, opacity 0.1 */}
         <div className="absolute left-1/2 top-1/2 w-max -translate-x-1/2 -translate-y-1/2 opacity-50 dark:opacity-30 md:hidden">
           <Image
             src="/Avatar.svg"
@@ -75,7 +75,7 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* Avatar desktop — visible à droite */}
+      {/* Avatar desktop - visible à droite */}
       <div className="hidden flex-1 items-center justify-end md:flex">
         <Image
           src="/Avatar.svg"

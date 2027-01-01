@@ -1,15 +1,13 @@
-import fs from 'fs'
-import path from 'path'
-import matter from 'gray-matter'
 import { unified } from 'unified'
 import remarkParse from 'remark-parse'
 import remarkRehype from 'remark-rehype'
-import rehypePrettyCode from 'rehype-pretty-code'
+import rehypePrettyCode, { type Options } from 'rehype-pretty-code'
 import rehypeStringify from 'rehype-stringify'
 import { NavbarDemo } from "@/components/navbar-menu"
 import { Clock, Calendar, ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import remarkGfm from 'remark-gfm'
+import { readPublishedPost } from '@/lib/posts'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
@@ -24,19 +22,8 @@ interface BlogPostMetadata {
 }
 
 // Rehype Pretty Code Options
-const rehypePrettyCodeOptions = {
+const rehypePrettyCodeOptions: Options = {
   theme: 'github-dark',
-  onVisitLine(node: any) {
-    if (node.children.length === 0) {
-      node.children = [{ type: 'text', value: ' ' }]
-    }
-  },
-  onVisitHighlightedLine(node: any) {
-    node.properties.className.push('highlighted')
-  },
-  onVisitHighlightedWord(node: any) {
-    node.properties.className = ['word']
-  },
 }
 
 // Components
@@ -145,14 +132,10 @@ async function getBlogPost(slug: string): Promise<{
   metadata: BlogPostMetadata
   content: string
 } | null> {
-  const filePath = path.join(process.cwd(), 'content', 'posts', `${slug}.md`)
-  
-  if (!fs.existsSync(filePath)) {
-    return null
-  }
+  const post = readPublishedPost(slug)
+  if (!post) return null
 
-  const rawContent = fs.readFileSync(filePath, 'utf-8')
-  const { data, content } = matter(rawContent)
+  const { data, content } = post
 
   // Formater la date si elle existe
   let formattedDate = ''
@@ -179,6 +162,7 @@ async function getBlogPost(slug: string): Promise<{
     .use(remarkParse)
     .use(remarkGfm) // optionnel mais conseillé
     .use(remarkRehype)
+    .use(rehypePrettyCode, rehypePrettyCodeOptions)
     .use(rehypeStringify)
     .process(content)
 

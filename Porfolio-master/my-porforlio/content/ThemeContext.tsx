@@ -10,23 +10,19 @@ export const ThemeContext = createContext({
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState("light");
 
-  // Charger le thème depuis le localStorage au montage
+  // La classe "dark" est déjà posée par le script de app/layout.tsx : on s'aligne dessus
   useEffect(() => {
-    const savedTheme = localStorage.getItem("theme");
-    if (savedTheme === "dark" || savedTheme === "light") {
-      setTheme(savedTheme);
-      document.documentElement.classList.toggle("dark", savedTheme === "dark");
-    }
+    if (document.documentElement.classList.contains("dark")) setTheme("dark");
   }, []);
-
-  // Sauvegarder le thème à chaque changement
-  useEffect(() => {
-    localStorage.setItem("theme", theme);
-    document.documentElement.classList.toggle("dark", theme === "dark");
-  }, [theme]);
 
   const toggleTheme = (newTheme: string) => {
     setTheme(newTheme);
+    document.documentElement.classList.toggle("dark", newTheme === "dark");
+    try {
+      localStorage.setItem("theme", newTheme);
+    } catch {
+      // Stockage bloqué par le navigateur : le thème vaut pour cette page seulement
+    }
   };
 
   return (

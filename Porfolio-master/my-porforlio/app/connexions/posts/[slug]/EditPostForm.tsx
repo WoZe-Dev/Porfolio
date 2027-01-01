@@ -25,6 +25,15 @@ const formatDateForInput = (isoDate: string | null): string => {
   return `${year}-${month}-${day}`;
 };
 
+// Message affiché quand le serveur refuse l'enregistrement ou la suppression
+async function readError(response: Response): Promise<string> {
+  if (response.status === 401) {
+    return "Votre session a expiré. Reconnectez-vous dans un autre onglet, puis réessayez : votre texte est toujours ici.";
+  }
+  const body = await response.json().catch(() => null);
+  return body?.error ?? "Une erreur est survenue. Réessayez.";
+}
+
 export default function EditPostForm({
   slug,
   initialData = {},
@@ -47,14 +56,33 @@ export default function EditPostForm({
     formatDateForInput(initialData.publishDate) || formatDateForInput(new Date().toISOString())
   );
 
+  const [error, setError]             = useState("");
+  const [pending, setPending]         = useState(false);
+
   /* --------------- handlers -------------- */
+  async function send(init: RequestInit) {
+    setError("");
+    setPending(true);
+    try {
+      const response = await fetch(`/api/admin/posts/${slug}`, init);
+      if (response.ok) {
+        window.location.href = "/connexions";
+        return;
+      }
+      setError(await readError(response));
+    } catch {
+      setError("Le serveur est injoignable. Vérifiez votre connexion, puis réessayez.");
+    }
+    setPending(false);
+  }
+
   async function handleUpdate(e: React.FormEvent) {
     e.preventDefault();
     
     // Convertir la date YYYY-MM-DD en ISO string (à midi UTC pour éviter les problèmes de fuseau horaire)
     const dateISO = publishDate ? new Date(publishDate + 'T12:00:00.000Z').toISOString() : new Date().toISOString();
     
-    await fetch(`/api/admin/posts/${slug}`, {
+    await send({
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -66,14 +94,12 @@ export default function EditPostForm({
         published,
         publishDate: dateISO,
       }),
-    }).then((r) => r.ok && (window.location.href = "/connexions"));
+    });
   }
 
   async function handleDelete() {
     if (!confirm("Êtes-vous sûr de vouloir supprimer cet article ?")) return;
-    await fetch(`/api/admin/posts/${slug}`, { method: "DELETE" }).then(
-      (r) => r.ok && (window.location.href = "/connexions"),
-    );
+    await send({ method: "DELETE" });
   }
 
   /* ----------------- UI ------------------ */
@@ -138,14 +164,24 @@ export default function EditPostForm({
           <span>Publié</span>
         </label>
 
+        {error && (
+          <p role="alert" className="text-red-600">
+            {error}
+          </p>
+        )}
+
         <div className="flex space-x-4">
-          <button className="bg-green-600 text-white px-4 py-2 rounded">
+          <button
+            disabled={pending}
+            className="bg-green-600 text-white px-4 py-2 rounded disabled:opacity-50"
+          >
             Mettre à jour
           </button>
           <button
             type="button"
             onClick={handleDelete}
-            className="bg-red-600 text-white px-4 py-2 rounded"
+            disabled={pending}
+            className="bg-red-600 text-white px-4 py-2 rounded disabled:opacity-50"
           >
             Supprimer
           </button>

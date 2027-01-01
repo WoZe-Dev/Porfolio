@@ -1,7 +1,6 @@
 "use client";
 
 import { Footer } from "flowbite-react";
-import { div } from "framer-motion/client";
 import React from 'react';
 
 
@@ -22,7 +21,7 @@ const AppFooter: React.FC = () => {
         <Footer.LinkGroup className="flex space-x-4 mt-2 md:mt-0">
           <Footer.Link href="/">Home</Footer.Link>
           <Footer.Link href="/projects">Projects</Footer.Link>
-          <Footer.Link href="/blog">Blog</Footer.Link>
+          <Footer.Link href="/etudes-de-cas">Études de cas</Footer.Link>
           <Footer.Link href="/experience">Experience</Footer.Link>
         </Footer.LinkGroup>
         </div>

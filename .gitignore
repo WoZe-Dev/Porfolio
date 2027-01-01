@@ -1,3 +1,6 @@
-Voisinage d'impression/
-Voisinage réseau/
-AppData/Local/BraveSoftware/Brave-Browser/User Data/Default/Cache/
+# Dépendances (à installer uniquement dans Porfolio-master/my-porforlio)
+node_modules/
+
+# Claude / AI
+.claude/
+CLAUDE.md

@@ -4,7 +4,7 @@ export default function SocialZone() {
   return (
     <div className="profil-social-zone flex flex-col gap-3">
       <div className="wobble-social-row flex gap-3">
-        {/* Letterboxd — colonne étroite */}
+        {/* Letterboxd - colonne étroite */}
         <div className="w-24">
           <a
             href="https://letterboxd.com/voxiofr"

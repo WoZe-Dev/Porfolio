@@ -1,25 +1,10 @@
 export const dynamic = 'force-dynamic'
 
-import fs from 'fs'
-import path from 'path'
-import matter from 'gray-matter'
 import Link from 'next/link'
+import { listPostSlugs, readPost } from '@/lib/posts'
 
 export default async function AdminPage() {
-  const postsDir = path.join(process.cwd(), 'content', 'posts')
-  let posts: any[] = []
-
-  if (fs.existsSync(postsDir)) {
-    const files = fs.readdirSync(postsDir)
-    posts = files.map(file => {
-      const rawContent = fs.readFileSync(path.join(postsDir, file), 'utf-8')
-      const { data } = matter(rawContent)
-      return {
-        slug: file.replace(/\.md$/, ''),
-        ...data
-      }
-    })
-  }
+  const posts: any[] = listPostSlugs().map((slug) => ({ ...readPost(slug)?.data, slug }))
 
   return (
     <main className="min-h-screen bg-gray-100 p-8">

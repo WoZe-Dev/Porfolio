@@ -1,10 +1,8 @@
-import React from 'react';
 import { NavbarDemo } from "@/components/navbar-menu";
-import { Github, Globe } from 'lucide-react';
 import Footer from "@/components/footer";
-import Image from 'next/image';
+import ProjectCard from "@/components/projects/ProjectCard";
 
-function App() {
+export default function ProjectsPage() {
   return (
     <div className="min-h-screen  bg-white dark:bg-black bg-gray-100">
       <NavbarDemo/>
@@ -14,336 +12,141 @@ function App() {
             Projects
           </h1>
         </div>
-        
-        {/* Projects Grid - Main Projects */}
+
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {/* Project Card 1 */}
-           <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-lg dark:border-neutral-900 dark:bg-black">
-            <div className="h-48 w-full">
-              <Image 
-                alt="Vexilon Esport Website"
-                className="h-full w-full object-cover object-top"
-                src="/vexilon-esport.jpg"
-                width={500}
-                height={500}
-              />
-            </div>
-            <div className="flex flex-1 flex-col p-5">
-              <div className="flex flex-col flex-1">
-                <div className="mb-10 flex flex-col items-center gap-2 md:mb-4 md:flex-row">
-                  <h2 className="text-center text-lg font-bold dark:text-white md:text-left">
-                    Vexilon Esport
-                  </h2>
-                </div>
-                <p className="flex-1 text-justify text-sm dark:text-white md:text-left">
-                  🎮 <span className="font-semibold text-indigo-600 dark:text-indigo-400">Vexilon Esport</span> est un site vitrine développé pour une <span className="font-semibold text-purple-500 dark:text-purple-400">association esport</span> afin de présenter ses équipes, ses joueurs et son univers.
-                  <br /><br />
-                  ⚡ Réalisé avec <span className="font-medium text-blue-500 dark:text-blue-400">Next.js</span> et <span className="font-medium text-cyan-500 dark:text-cyan-400">React</span> pour de bonnes performances, avec <span className="font-medium text-teal-500 dark:text-teal-400">Tailwind CSS</span> pour un design <span className="font-semibold italic">responsive</span>.
-                  <br /><br />
-                  ✨ Des animations <span className="font-medium text-green-500 dark:text-green-400">GSAP</span> améliorent l&apos;expérience utilisateur et <span className="font-medium text-purple-500 dark:text-purple-400">Lucide React</span> est utilisé pour les icônes.
-                </p>
-              </div>
-              <div className="mt-9 flex flex-1 flex-col justify-end gap-2">
-                <div className="flex flex-wrap justify-center gap-2">
-                  <span className="rounded-xl bg-neutral-700/10 px-2 py-1 text-xs text-neutral-700 dark:bg-neutral-200/10 dark:text-neutral-200">Next.js</span>
-                  <span className="rounded-xl bg-neutral-700/10 px-2 py-1 text-xs text-neutral-700 dark:bg-neutral-200/10 dark:text-neutral-200">React</span>
-                  <span className="rounded-xl bg-neutral-700/10 px-2 py-1 text-xs text-neutral-700 dark:bg-neutral-200/10 dark:text-neutral-200">GSAP</span>
-                  <span className="rounded-xl bg-neutral-700/10 px-2 py-1 text-xs text-neutral-700 dark:bg-neutral-200/10 dark:text-neutral-200">Tailwind CSS</span>
-                  <span className="rounded-xl bg-neutral-700/10 px-2 py-1 text-xs text-neutral-700 dark:bg-neutral-200/10 dark:text-neutral-200">Lucide React</span>
-                </div>
-                <div className="flex items-center justify-center gap-2">
-                <a 
-                  href="#"
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="flex items-center gap-2 rounded-2xl bg-[rgba(24,23,23,0.1)] p-2 text-[rgb(24,23,23)] hover:bg-[rgb(24,23,23)] hover:text-[rgb(246,248,250)] dark:bg-[rgb(246,248,250,0.1)] dark:text-[rgb(246,248,250)] dark:hover:bg-[rgb(246,248,250)] hover:dark:text-[rgb(24,23,23)]"
-                >
-                  Source
-                  <Github className="h-5 w-5" />
-                </a>
-                <a 
-                  href="https://vexilon-esport.fr/"
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="flex items-center gap-2 rounded-2xl p-2 text-neutral-700 hover:bg-neutral-900 hover:text-neutral-50 dark:bg-neutral-600/5 dark:text-neutral-50 dark:hover:bg-neutral-50 dark:hover:text-neutral-900"
-                >
-                  Website
-                  <Globe className="h-5 w-5" />
-                </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        
+          <ProjectCard
+            title="EzTech"
+            caseStudy="eztech"
+            image="/eztech.png"
+            imageAlt="Page d'accueil d'EzTech"
+            tags={["Nuxt", "Express", "Prisma", "PostgreSQL", "MongoDB", "Socket.IO", "Stripe", "Docker"]}
+            source="https://github.com/mohed-abbas/eztech"
+            website="https://eztech.thecodeman.cloud"
+            contribution="prototype de la carte et du suivi de livraison, page de paiement, module entrepôt (stock, préparation des commandes, retours), télémétrie et tests."
+          >
+            🚚 <span className="font-semibold text-indigo-500 dark:text-indigo-400">Location de matériel tech</span> livré en quelques minutes à Paris : catalogue, paiement en ligne et suivi du livreur en direct sur une carte.
+            <br /><br />
+            🏭 Projet final en équipe à l&apos;ESGI, avec quatre espaces : client, livreur, gestionnaire d&apos;entrepôt et administrateur.
+          </ProjectCard>
 
-          <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-lg dark:border-neutral-900 dark:bg-black">
-            <div className="h-48 w-full">
-              <Image
-                alt="Hackathon Michelin"
-                className="h-full w-full object-cover object-top"
-                src="/michelin.jpg"
-                width={500}
-                height={500}
-              />
-            </div>
-            <div className="flex flex-1 flex-col p-5">
-              <div className="flex flex-col flex-1">
-                <div className="mb-10 flex flex-col items-center gap-2 md:mb-4 md:flex-row">
-                  <h2 className="text-center text-lg font-bold dark:text-white md:text-left">
-                    Hackathon Michelin
-                  </h2>
-                </div>
-                <p className="flex-1 text-justify text-sm dark:text-white md:text-left">
-                  🏆 Projet conçu lors d&apos;un hackathon autour d&apos;une expérience digitale immersive inspirée de l&apos;univers du <span className="font-semibold text-red-500">Guide Michelin</span>.
-                  <br /><br />
-                  🍽️ Cette application invite les utilisateurs à devenir de véritables <span className="font-semibold italic">&laquo; chasseurs d&apos;étoiles &raquo;</span> : explorer des restaurants, partager leurs expériences, valider leurs visites et construire une collection de souvenirs culinaires.
-                  <br /><br />
-                  ✨ Pensée pour la <span className="font-semibold">Gen Z</span>, l&apos;interface propose un parcours fluide et engageant, mêlant <span className="font-medium text-yellow-500 dark:text-yellow-400">découverte</span>, <span className="font-medium text-blue-500 dark:text-blue-400">gamification</span> et <span className="font-medium text-purple-500 dark:text-purple-400">storytelling</span> de la marque.
-                  <br /><br />
-                  🛠️ Architecture <span className="font-semibold">monorepo</span> avec <span className="font-medium">Next.js</span>, <span className="font-medium">Express</span> et <span className="font-medium">Prisma</span>, déployé avec <span className="font-medium">Docker</span> et optimisé en tant que <span className="font-medium">React</span>.
-                </p>
-              </div>
-              <div className="mt-9 flex flex-1 flex-col justify-end gap-2">
-                <div className="flex flex-wrap justify-center gap-2">
-                  <span className="rounded-xl bg-neutral-700/10 px-2 py-1 text-xs text-neutral-700 dark:bg-neutral-200/10 dark:text-neutral-200">Next.js</span>
-                   <span className="rounded-xl bg-neutral-700/10 px-2 py-1 text-xs text-neutral-700 dark:bg-neutral-200/10 dark:text-neutral-200">React</span>
-                  <span className="rounded-xl bg-neutral-700/10 px-2 py-1 text-xs text-neutral-700 dark:bg-neutral-200/10 dark:text-neutral-200">Express</span>
-                  <span className="rounded-xl bg-neutral-700/10 px-2 py-1 text-xs text-neutral-700 dark:bg-neutral-200/10 dark:text-neutral-200">Prisma</span>
-                 
-                  <span className="rounded-xl bg-neutral-700/10 px-2 py-1 text-xs text-neutral-700 dark:bg-neutral-200/10 dark:text-neutral-200">Docker</span>
-                </div>
-                <div className="flex items-center justify-center gap-2">
-                <a href="https://github.com/mohed-abbas/leguidemichelin" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-2xl bg-[rgba(24,23,23,0.1)] p-2 text-[rgb(24,23,23)] hover:bg-[rgb(24,23,23)] hover:text-[rgb(246,248,250)] dark:bg-[rgb(246,248,250,0.1)] dark:text-[rgb(246,248,250)] dark:hover:bg-[rgb(246,248,250)] hover:dark:text-[rgb(24,23,23)]">
-                  Source
-                  <Github className="h-5 w-5" />
-                </a>
-                <a href="https://github.com/mohed-abbas/leguidemichelin" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-2xl p-2 text-neutral-700 hover:bg-neutral-900 hover:text-neutral-50 dark:bg-neutral-600/5 dark:text-neutral-50 dark:hover:bg-neutral-50 dark:hover:text-neutral-900">
-                  Website
-                  <Globe className="h-5 w-5" />
-                </a>
-                </div>
-              </div>
-            </div>
-          </div>
+          <ProjectCard
+            title="Vexilon Esport"
+            caseStudy="vexilon-esport"
+            image="/vexilon-esport.jpg"
+            imageAlt="Page d'accueil du site Vexilon Esport"
+            tags={["Next.js", "React", "GSAP", "Tailwind CSS", "Lucide React"]}
+            source="https://github.com/wozevalo/vexilon"
+            website="https://vexilon-esport.fr/"
+          >
+            🎮 <span className="font-semibold text-indigo-600 dark:text-indigo-400">Vexilon Esport</span> est un site vitrine développé pour une <span className="font-semibold text-purple-500 dark:text-purple-400">association esport</span> afin de présenter ses équipes, ses joueurs et son univers.
+            <br /><br />
+            ⚡ Réalisé avec <span className="font-medium text-blue-500 dark:text-blue-400">Next.js</span> et <span className="font-medium text-cyan-500 dark:text-cyan-400">React</span> pour de bonnes performances, avec <span className="font-medium text-teal-500 dark:text-teal-400">Tailwind CSS</span> pour un design <span className="font-semibold italic">responsive</span>.
+            <br /><br />
+            ✨ Des animations <span className="font-medium text-green-500 dark:text-green-400">GSAP</span> améliorent l&apos;expérience utilisateur et <span className="font-medium text-purple-500 dark:text-purple-400">Lucide React</span> est utilisé pour les icônes.
+          </ProjectCard>
 
-            <div className="flex h-full bg-white dark:bg-black flex-col overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 shadow-lg dark:border-neutral-900 dark:bg-neutral-1000">
-            <div className="h-48 w-full">
-              <Image 
-                alt="Smart Home Dashboard" 
-                className="h-full w-full object-cover object-top"
-                src="/kanboard.png"
-                width={500}
-                height={500}
-              />
-            </div>
-            
-            <div className="flex flex-1 flex-col p-5">
-              <div className="flex flex-col flex-1">
-                <div className="mb-10 flex flex-col items-center gap-2 md:mb-4 md:flex-row">
-                  <h2 className="dark:text-white text-center text-lg font-bold md:text-left">
-                    Collaboration ( Trello )
-                  </h2>
-                </div>
-                <p className="flex-1 dark:text-white text-justify text-sm md:text-left">
-                  🎓 <span className="font-semibold text-indigo-500 dark:text-indigo-400">Projet annuel</span> réunissant l&apos;ensemble des compétences acquises autour d&apos;un <span className="font-semibold italic">projet complet et professionnalisant</span>.
-                  <br /><br />
-                  🤝 Une application de <span className="font-medium text-blue-500 dark:text-blue-400">collaboration type Trello</span> développée avec <span className="font-medium text-red-500 dark:text-red-400">Laravel</span>, <span className="font-medium text-yellow-500 dark:text-yellow-400">JavaScript</span> et <span className="font-medium text-cyan-500 dark:text-cyan-400">SQL</span>, pour offrir une expérience de <span className="font-semibold text-purple-500 dark:text-purple-400">gestion de projet</span> fluide et intuitive.
-                </p>
-              </div>
-              <div className="mt-9 flex flex-1 flex-col justify-end gap-2">
-                <div className="flex flex-wrap justify-center gap-2">
-                  <span className="rounded-xl bg-neutral-700/10 px-2 py-1 text-xs text-neutral-700 dark:bg-neutral-200/10 dark:text-neutral-200">Laravel</span>
-                  <span className="rounded-xl bg-neutral-700/10 px-2 py-1 text-xs text-neutral-700 dark:bg-neutral-200/10 dark:text-neutral-200">SQL</span>
-                  <span className="rounded-xl bg-neutral-700/10 px-2 py-1 text-xs text-neutral-700 dark:bg-neutral-200/10 dark:text-neutral-200">JavaScript</span>
-                  <span className="rounded-xl bg-neutral-700/10 px-2 py-1 text-xs text-neutral-700 dark:bg-neutral-200/10 dark:text-neutral-200">HTML/CSS</span>
-                </div>
-                <div className="flex items-center justify-center gap-2">
-                <a 
-                  href="https://github.com/mohed-abbas/collaboard" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="flex items-center gap-2 rounded-2xl bg-[rgba(24,23,23,0.1)] p-2 text-[rgb(24,23,23)] hover:bg-[rgb(24,23,23)] hover:text-[rgb(246,248,250)] dark:bg-[rgb(246,248,250,0.1)] dark:text-[rgb(246,248,250)] dark:hover:bg-[rgb(246,248,250)] hover:dark:text-[rgb(24,23,23)]"
-                >
-                  Source
-                  <Github className="h-5 w-5" />
-                </a>
-                <a 
-                  href="/collaboard" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="flex items-center gap-2 rounded-2xl p-2 text-neutral-700 hover:bg-neutral-900 hover:text-neutral-50 dark:bg-neutral-600/5 dark:text-neutral-50 dark:hover:bg-neutral-50 dark:hover:text-neutral-900"
-                >
-                  Website
-                  <Globe className="h-5 w-5" />
-                </a>
-                </div>
-              </div>
-            </div>
-          </div>
+          <ProjectCard
+            title="Palestre"
+            caseStudy="palestre"
+            image="/palestre.jpg"
+            imageAlt="Illustration antique du projet Palestre"
+            tags={["Rust", "Cargo", "TCP", "JSON"]}
+            source="https://github.com/mohed-abbas/protjet-rust"
+            contribution="chargement des fichiers de bytecode, protocole d'échange (trames et messages JSON typés) et serveur d'exécution distant."
+          >
+            🦀 <span className="font-semibold text-orange-500 dark:text-orange-400">Machine virtuelle à pile</span> déterministe écrite en Rust, avec un exécuteur distant et une arène où s&apos;affrontent des agents en bytecode.
+            <br /><br />
+            ⚙️ Projet d&apos;équipe à l&apos;ESGI découpé en plusieurs crates : chargement du bytecode, moteur d&apos;exécution, serveur et arène.
+          </ProjectCard>
 
+          <ProjectCard
+            title="Leboncoin en terminal"
+            caseStudy="leboncoin-terminal"
+            image="/projet-go.svg"
+            imageAlt="Illustration du projet Leboncoin en terminal"
+            tags={["Go", "SQL", "Docker", "SSH"]}
+            source="https://github.com/WoZe-Dev/Projet-Go"
+            contribution="authentification avec confirmation par email, gestion des utilisateurs, recherche de produits et panier."
+          >
+            🛒 <span className="font-semibold text-orange-500 dark:text-orange-400">Plateforme d&apos;achat en ligne de commande</span> en Go, sur le thème de leboncoin : recherche, panier, paiement simulé et suivi des commandes.
+            <br /><br />
+            🔐 Projet d&apos;équipe à l&apos;ESGI, avec une application client et une application d&apos;administration, aussi accessibles en SSH.
+          </ProjectCard>
 
-            <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 shadow-lg dark:border-neutral-900 dark:bg-neutral-1000">
-            <div className="h-48 w-full">
-              <Image 
-                alt="E-commerce Platform" 
-                className="h-full w-full object-cover object-top"
-                src="/recherche-img.png"
-                width={500}
-                height={500}
-              />
-            </div>
-            <div className="bg-white dark:bg-black flex flex-1 flex-col p-5">
-              <div className="flex flex-col flex-1">
-                <div className="mb-10 flex flex-col items-center gap-2 md:mb-4 md:flex-row">
-                  <h2 className="dark:text-white text-center text-lg font-bold md:text-left">
-                    Recherche d&apos;images
-                  </h2>
-                </div>
-                <p className="flex-1 dark:text-white text-justify text-sm md:text-left">
-                  🔍 Développement d&apos;un outil d&apos;<span className="font-semibold text-blue-500 dark:text-blue-400">analyse d&apos;image</span> basé sur l&apos;<span className="font-semibold text-purple-500 dark:text-purple-400">intelligence artificielle</span>, permettant d&apos;associer une photo à une <span className="font-semibold text-indigo-500 dark:text-indigo-400">référence produit</span>.
-                  <br /><br />
-                  ⚡ Extraction de <span className="font-medium text-cyan-500 dark:text-cyan-400">caractéristiques visuelles</span> et mise en place d&apos;un <span className="font-semibold text-green-500 dark:text-green-400">cache</span> pour accélérer les recherches.
-                </p>
-              </div>
-              <div className="mt-9 flex flex-1 flex-col justify-end gap-2">
-                <div className="flex flex-wrap justify-center gap-2">
-                  <span className="rounded-xl bg-neutral-700/10 px-2 py-1 text-xs text-neutral-700 dark:bg-neutral-200/10 dark:text-neutral-200">Python</span>
-                  <span className="rounded-xl bg-neutral-700/10 px-2 py-1 text-xs text-neutral-700 dark:bg-neutral-200/10 dark:text-neutral-200">HTML/CSS</span>
-                  <span className="rounded-xl bg-neutral-700/10 px-2 py-1 text-xs text-neutral-700 dark:bg-neutral-200/10 dark:text-neutral-200">Javascript</span>
-                </div>
-                <div className="flex items-center justify-center gap-2">
-                <a 
-                  href="https://github.com/WoZe-Dev/tricycle-research" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="flex items-center gap-2 rounded-2xl bg-[rgba(24,23,23,0.1)] p-2 text-[rgb(24,23,23)] hover:bg-[rgb(24,23,23)] hover:text-[rgb(246,248,250)] dark:bg-[rgb(246,248,250,0.1)] dark:text-[rgb(246,248,250)] dark:hover:bg-[rgb(246,248,250)] hover:dark:text-[rgb(24,23,23)]"
-                >
-                  Source
-                  <Github className="h-5 w-5" />
-                </a>
-                <a 
-                  href="tricycle-office-img" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="flex items-center gap-2 rounded-2xl p-2 text-neutral-700 hover:bg-neutral-900 hover:text-neutral-50 dark:bg-neutral-600/5 dark:text-neutral-50 dark:hover:bg-neutral-50 dark:hover:text-neutral-900"
-                >
-                  Website
-                  <Globe className="h-5 w-5" />
-                </a>
-                </div>
-              </div>
-            </div>
-          </div>
+          <ProjectCard
+            title="WTR-Tourney"
+            caseStudy="wtr-tourney"
+            image="/miniature.png"
+            imageAlt="Miniature du projet WTR-Tourney"
+            tags={["React", "TypeScript", "Express", "Socket.IO", "SSE", "Prisma", "PostgreSQL"]}
+            source="https://github.com/WilsonSan5/wtr-tourney"
+            contribution="présence des joueurs dans les salons, reprise après une coupure réseau, validation des messages reçus et tests associés."
+          >
+            🏆 <span className="font-semibold text-purple-500 dark:text-purple-400">Tournois en temps réel</span> à élimination directe : salons de 16 joueurs, duels, arbitrage, chat et notifications en direct.
+            <br /><br />
+            📡 Projet d&apos;équipe à l&apos;ESGI qui combine WebSocket et SSE.
+          </ProjectCard>
 
-          {/* Project Card 2 */}
-          <div className="flex h-full flex-col bg-white dark:bg-black overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 shadow-lg dark:border-neutral-900 dark:bg-neutral-1000">
-            <div className="h-48 w-full">
-              <Image 
-                alt="AI Chat Application" 
-                className="h-full w-full object-cover object-top"
-                src="/betweenus.png"
-                width={500}
-                height={500}
-              />
-            </div>
-            <div className="flex flex-1 flex-col p-5">
-              <div className="flex flex-col flex-1">
-                <div className="mb-10 flex flex-col items-center gap-2 md:mb-4 md:flex-row">
-                  <h2 className="dark:text-white text-center text-lg font-bold md:text-left">
-                    BetweenUs
-                  </h2>
-                </div>
-                <p className="flex-1 dark:text-white text-justify text-sm md:text-left">
-                  📸 Projet de groupe à l&apos;<span className="font-semibold text-indigo-500 dark:text-indigo-400">ESGi</span>, une <span className="font-semibold text-blue-500 dark:text-blue-400">application web de galerie photo</span> avec système d&apos;<span className="font-medium text-purple-500 dark:text-purple-400">authentification</span> permettant aux utilisateurs de télécharger et gérer leurs photos.
-                  <br /><br />
-                  🛠️ Développée avec un <span className="font-medium text-cyan-500 dark:text-cyan-400">framework PHP</span>, stylisée en <span className="font-medium text-pink-500 dark:text-pink-400">SCSS</span> et animée en <span className="font-medium text-yellow-500 dark:text-yellow-400">JavaScript</span>, le tout conteneurisé avec <span className="font-semibold text-green-500 dark:text-green-400">Docker</span>.
-                </p>
-              </div>
-              <div className="mt-9 flex flex-1 flex-col justify-end gap-2">
-                <div className="flex flex-wrap justify-center gap-2">
-                  <span className="rounded-xl bg-neutral-700/10 px-2 py-1 text-xs text-neutral-700 dark:bg-neutral-200/10 dark:text-neutral-200">Framework / PHP</span>
-                  <span className="rounded-xl bg-neutral-700/10 px-2 py-1 text-xs text-neutral-700 dark:bg-neutral-200/10 dark:text-neutral-200">SCSS</span>
-                  <span className="rounded-xl bg-neutral-700/10 px-2 py-1 text-xs text-neutral-700 dark:bg-neutral-200/10 dark:text-neutral-200">Javascript</span>
-                  <span className="rounded-xl bg-neutral-700/10 px-2 py-1 text-xs text-neutral-700 dark:bg-neutral-200/10 dark:text-neutral-200">Docker</span>
-                </div>
-                <div className="flex items-center justify-center gap-2">
-                <a 
-                  href="https://github.com/mohedabbas/betweenus" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="flex items-center gap-2 rounded-2xl bg-[rgba(24,23,23,0.1)] p-2 text-[rgb(24,23,23)] hover:bg-[rgb(24,23,23)] hover:text-[rgb(246,248,250)] dark:bg-[rgb(246,248,250,0.1)] dark:text-[rgb(246,248,250)] dark:hover:bg-[rgb(246,248,250)] hover:dark:text-[rgb(24,23,23)]"
-                >
-                  Source
-                  <Github className="h-5 w-5" />
-                </a>
-                <a 
-                  href="betweenus" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="flex items-center gap-2 rounded-2xl p-2 text-neutral-700 hover:bg-neutral-900 hover:text-neutral-50 dark:bg-neutral-600/5 dark:text-neutral-50 dark:hover:bg-neutral-50 dark:hover:text-neutral-900"
-                >
-                  Website
-                  <Globe className="h-5 w-5" />
-                </a>
-                </div>
-              </div>
-            </div>
-          </div>
+          <ProjectCard
+            title="Hackathon Michelin"
+            caseStudy="hackathon-michelin"
+            image="/michelin.jpg"
+            imageAlt="Application du hackathon Michelin"
+            tags={["Next.js", "React", "Express", "Prisma", "Docker"]}
+            source="https://github.com/mohed-abbas/leguidemichelin"
+          >
+            🏆 Projet conçu lors d&apos;un hackathon autour d&apos;une expérience digitale immersive inspirée de l&apos;univers du <span className="font-semibold text-red-500">Guide Michelin</span>.
+            <br /><br />
+            🍽️ Cette application invite les utilisateurs à devenir de véritables <span className="font-semibold italic">&laquo; chasseurs d&apos;étoiles &raquo;</span> : explorer des restaurants, partager leurs expériences, valider leurs visites et construire une collection de souvenirs culinaires.
+            <br /><br />
+            ✨ Pensée pour la <span className="font-semibold">Gen Z</span>, l&apos;interface propose un parcours fluide et engageant, mêlant <span className="font-medium text-yellow-500 dark:text-yellow-400">découverte</span>, <span className="font-medium text-blue-500 dark:text-blue-400">gamification</span> et <span className="font-medium text-purple-500 dark:text-purple-400">storytelling</span> de la marque.
+            <br /><br />
+            🛠️ Architecture <span className="font-semibold">monorepo</span> avec <span className="font-medium">Next.js</span>, <span className="font-medium">Express</span> et <span className="font-medium">Prisma</span>, déployé avec <span className="font-medium">Docker</span> et optimisé en tant que <span className="font-medium">React</span>.
+          </ProjectCard>
 
-          
+          <ProjectCard
+            title="Collaboration ( Trello )"
+            caseStudy="collaboard"
+            image="/kanboard.png"
+            imageAlt="Tableau de tâches de l'application Collaboard"
+            tags={["Laravel", "SQL", "JavaScript", "HTML/CSS"]}
+            source="https://github.com/mohed-abbas/collaboard"
+          >
+            🎓 <span className="font-semibold text-indigo-500 dark:text-indigo-400">Projet annuel</span> réunissant l&apos;ensemble des compétences acquises autour d&apos;un <span className="font-semibold italic">projet complet et professionnalisant</span>.
+            <br /><br />
+            🤝 Une application de <span className="font-medium text-blue-500 dark:text-blue-400">collaboration type Trello</span> développée avec <span className="font-medium text-red-500 dark:text-red-400">Laravel</span>, <span className="font-medium text-yellow-500 dark:text-yellow-400">JavaScript</span> et <span className="font-medium text-cyan-500 dark:text-cyan-400">SQL</span>, pour offrir une expérience de <span className="font-semibold text-purple-500 dark:text-purple-400">gestion de projet</span> fluide et intuitive.
+          </ProjectCard>
 
-          {/* Project Card 3 */}
-          <div className="flex h-full flex-col bg-white dark:bg-black overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 shadow-lg dark:border-neutral-900 dark:bg-neutral-1000">
-            <div className="h-48 w-full">
-              <Image 
-                alt="Fitness Tracker" 
-                className="h-full w-full object-cover object-top"
-                src="/retouche-photo.png"
-                width={500}
-                height={500}
-              />
-            </div>
-            <div className="flex flex-1 flex-col p-5">
-              <div className="flex flex-col flex-1">
-                <div className="mb-10 flex flex-col items-center gap-2 md:mb-4 md:flex-row">
-                  <h2 className="dark:text-white text-center text-lg font-bold md:text-left">
-                    PhotoRoom  Studio
-                  </h2>
-                </div>
-                <p className="flex-1 dark:text-white text-justify text-sm md:text-left">
-                  🖼️ <span className="font-semibold text-indigo-500 dark:text-indigo-400">Détourage automatique</span> d&apos;images via l&apos;<span className="font-semibold text-blue-500 dark:text-blue-400">API PhotoRoom</span>.
-                  <br /><br />
-                  ✂️ <span className="font-medium text-cyan-500 dark:text-cyan-400">Redimensionnement d&apos;image</span> avec ajout d&apos;un <span className="font-medium text-purple-500 dark:text-purple-400">logo personnalisé</span> centré en bas pour une mise en page <span className="font-semibold italic">soignée</span>.
-                </p>
-              </div>
-              <div className="mt-9 flex flex-1 flex-col justify-end gap-2">
-                <div className="flex flex-wrap justify-center gap-2">
-                  <span className="rounded-xl bg-neutral-700/10 px-2 py-1 text-xs text-neutral-700 dark:bg-neutral-200/10 dark:text-neutral-200">Python</span>
-                </div>
-                <div className="flex items-center justify-center gap-2">
-                <a 
-                  href="https://github.com/WoZe-Dev/Retouche-image.git" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="flex items-center gap-2 rounded-2xl bg-[rgba(24,23,23,0.1)] p-2 text-[rgb(24,23,23)] hover:bg-[rgb(24,23,23)] hover:text-[rgb(246,248,250)] dark:bg-[rgb(246,248,250,0.1)] dark:text-[rgb(246,248,250)] dark:hover:bg-[rgb(246,248,250)] hover:dark:text-[rgb(24,23,23)]"
-                >
-                  Source
-                  <Github className="h-5 w-5" />
-                </a>
-                </div>
-              </div>
-            </div>
-          </div>
+          <ProjectCard
+            title="Recherche d'images"
+            caseStudy="recherche-images"
+            image="/recherche-img.png"
+            imageAlt="Outil de recherche d'images"
+            tags={["Python", "HTML/CSS", "Javascript"]}
+            source="https://github.com/WoZe-Dev/tricycle-research"
+            website="/tricycle-office-img"
+          >
+            🔍 Développement d&apos;un outil d&apos;<span className="font-semibold text-blue-500 dark:text-blue-400">analyse d&apos;image</span> basé sur l&apos;<span className="font-semibold text-purple-500 dark:text-purple-400">intelligence artificielle</span>, permettant d&apos;associer une photo à une <span className="font-semibold text-indigo-500 dark:text-indigo-400">référence produit</span>.
+            <br /><br />
+            ⚡ Extraction de <span className="font-medium text-cyan-500 dark:text-cyan-400">caractéristiques visuelles</span> et mise en place d&apos;un <span className="font-semibold text-green-500 dark:text-green-400">cache</span> pour accélérer les recherches.
+          </ProjectCard>
 
-
-          {/* Vexilon Esport */}
-         
-
+          <ProjectCard
+            title="BetweenUs"
+            caseStudy="betweenus"
+            image="/betweenus.png"
+            imageAlt="Galerie photo BetweenUs"
+            tags={["Framework / PHP", "SCSS", "Javascript", "Docker"]}
+            source="https://github.com/mohedabbas/betweenus"
+            website="/betweenus"
+          >
+            📸 Projet de groupe à l&apos;<span className="font-semibold text-indigo-500 dark:text-indigo-400">ESGi</span>, une <span className="font-semibold text-blue-500 dark:text-blue-400">application web de galerie photo</span> avec système d&apos;<span className="font-medium text-purple-500 dark:text-purple-400">authentification</span> permettant aux utilisateurs de télécharger et gérer leurs photos.
+            <br /><br />
+            🛠️ Développée avec un <span className="font-medium text-cyan-500 dark:text-cyan-400">framework PHP</span>, stylisée en <span className="font-medium text-pink-500 dark:text-pink-400">SCSS</span> et animée en <span className="font-medium text-yellow-500 dark:text-yellow-400">JavaScript</span>, le tout conteneurisé avec <span className="font-semibold text-green-500 dark:text-green-400">Docker</span>.
+          </ProjectCard>
         </div>
       </div>
       <Footer/>
     </div>
   );
 }
-
-export default App;

@@ -15,7 +15,7 @@
   }
 }
 
-/* Dark mode global — appliqué via la classe .dark sur <html> (ThemeContext) */
+/* Dark mode global - appliqué via la classe .dark sur <html> (ThemeContext) */
 html.dark body {
   background-color: #0a0a0a;
   color: #f0f0f0;
@@ -23,7 +23,6 @@ html.dark body {
 html.dark {
   color-scheme: dark;
 }
-
 
 .justify-between{
   max-width: 57rem
@@ -34,21 +33,13 @@ html.dark {
   color: white !important;
 }
 
-.bggg-neutral-200{
-  background-color: rgb(229 229 229 / var(--tw-bg-opacity));
-}
-
-
 .py-8 {
   padding-top: 9rem;
 }
 
-
-
 .space-y-4 > :not([hidden]) ~ :not([hidden]){
   margin-top: calc(28px* calc(1 - var(--tw-space-y-reverse))) !important;
 }
-
 
 .about-full{
   max-width: 57rem;
@@ -60,21 +51,15 @@ html.dark {
   border-radius: inherit;
 }
 
-
-
-
-
 .dark\:bg-neutral-800:is(.dark *){
-  
+
   background-color: rgb(0 0 0) !important;
   border-color: rgb(23 23 23 / var(--tw-border-opacity)) !important;
   --tw-border-opacity: 1 !important;
   padding-top: 1.75rem !important;
   padding-bottom: 1.75rem !important;
 
-
 }
-
 
 .brightness-\[0\.7\]{
   background-color: white;
@@ -82,7 +67,6 @@ html.dark {
     width: 30rem;
     height: 8rem;
 }
-
 
 .dark\:block:is(.dark *){
   background: white;
@@ -92,7 +76,7 @@ html.dark {
 
 .dark\:bg-neutral-801:is(.dark *){
   border-width: 0.1em !important;
-  
+
   background-color: rgb(0 0 0) !important;
   border-color: rgb(23 23 23 / var(--tw-border-opacity)) !important;
   --tw-border-opacity: 1 !important;
@@ -101,40 +85,10 @@ html.dark {
   border-radius: 0.75rem;
   color: white;
 
-
 }
-
-
-
-
-
-
-
-
 
 .footer1{
   max-width: 58rem !important;
-}
-
-
-.margin-text > * {
-  grid-column: span 4 / span 3 !important;
-  max-width: 30rem ;
-  
-}
-
-.relativee{
-  justify-self: right;
-  position: relative;
-  top: -21rem;
-}
-
-
-@media (min-width: 430px) {
-  .relativee{
-  position: relative;
-  top: 0rem;
-}
 }
 
 .gap-44{
@@ -149,10 +103,6 @@ html.dark {
   height: auto;
 }
 
-
-
-
-
 body {
   color: rgb(var(--foreground-rgb));
   background: linear-gradient(
@@ -161,10 +111,6 @@ body {
       rgb(var(--background-end-rgb))
     )
     rgb(var(--background-start-rgb));
-}
-
-.logoo{
-   background-color: red;
 }
 
 /* .grid-cols-5 desktop offset supprimé (CardStack désormais col-span-3) */
@@ -178,40 +124,14 @@ body {
   gap: .25rem;
 }
 
-
-
-
-
-
-
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
 }
 
-/* ── Mobile responsive – WobbleCard grid ── */
+/* ── Mobile responsive - zone sociale ── */
 @media (max-width: 767px) {
-  /* Switch to flex column — bypasses all col-span issues */
-  .wobble-grid {
-    display: flex !important;
-    flex-direction: column !important;
-  }
-
-  /* Mobile order (schema) :
-     1. LogoCarousel
-     2. GitHub
-     3. Heatmap
-     4. Last.fm
-     5. Social items (Letterboxd + socials individuels)
-     6. CardStack                                        */
-  .wobble-carousel-mobile { order: 1; }
-  .wobble-github          { order: 2; }
-  .wobble-heatmap         { order: 3; }
-  .wobble-lastfm          { order: 4; }
-  .wobble-social          { order: 5; }
-  .wobble-cardstack       { order: 6; }
-
   /* Social items : empilement vertical sur mobile */
   .wobble-social-row {
     flex-direction: column !important;
@@ -220,16 +140,6 @@ body {
   .wobble-social-row > .w-24 {
     width: 100% !important;
     height: 5rem;
-  }
-  /* Grille 2×2 → 1 colonne */
-  .wobble-social .grid-cols-2 {
-    grid-template-columns: 1fr !important;
-  }
-
-  /* Fix carte "en train de travailler" : flux normal */
-  .relativee {
-    top: 0 !important;
-    justify-self: unset !important;
   }
 }
 

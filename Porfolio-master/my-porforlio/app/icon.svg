@@ -17,7 +17,7 @@
   <!-- Bordure subtile -->
   <circle cx="32" cy="32" r="30.5" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="0.8"/>
 
-  <!-- Monogramme IC — tracé à la main, style calligraphique -->
+  <!-- Monogramme IC - tracé à la main, style calligraphique -->
   <!-- Lettre I -->
   <line x1="21" y1="18" x2="21" y2="46" stroke="#f0ece4" stroke-width="2.2" stroke-linecap="round"/>
   <line x1="17.5" y1="18" x2="24.5" y2="18" stroke="#f0ece4" stroke-width="1.6" stroke-linecap="round"/>
@@ -31,6 +31,6 @@
         stroke-linecap="round"
         stroke-linejoin="round"/>
 
-  <!-- Accent doré — petit point décoratif -->
+  <!-- Accent doré - petit point décoratif -->
   <circle cx="32" cy="56" r="1.2" fill="#c9a96e" opacity="0.7"/>
 </svg>

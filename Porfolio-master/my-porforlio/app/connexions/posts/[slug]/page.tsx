@@ -1,7 +1,5 @@
-import fs from 'fs'
-import path from 'path'
-import matter from 'gray-matter'
 import { notFound } from 'next/navigation'
+import { readPost } from '@/lib/posts'
 import EditPostForm from './EditPostForm' // On importe le composant client
 
 interface Props {
@@ -12,15 +10,13 @@ interface Props {
 
 export default function EditPostPage({ params }: Props) {
   const { slug } = params
-  const postsDir = path.join(process.cwd(), 'content', 'posts')
-  const filePath = path.join(postsDir, `${slug}.md`)
+  const post = readPost(slug)
 
-  if (!fs.existsSync(filePath)) {
+  if (!post) {
     notFound()
   }
 
-  const rawContent = fs.readFileSync(filePath, 'utf-8')
-  const { data, content } = matter(rawContent)
+  const { data, content } = post
   const initialTags = Array.isArray(data.tags) ? data.tags.join(', ') : ''
 
   // On passe les données au composant client

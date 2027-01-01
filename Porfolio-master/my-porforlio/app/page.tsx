@@ -10,9 +10,9 @@ import ProfilCarousel from "@/components/profil/ProfilCarousel";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Portfolio — Ilia Choumitzky",
+  title: "Portfolio - Ilia Choumitzky",
   description:
-    "Développeur Full-Stack, étudiant en 4ᵉ année d'ingénierie web, cherche alternance Master.",
+    "Diplômé d'un Master Développeur Full-Stack, à l'aise en front-end, back-end et bases de données, à la recherche d'un poste.",
 };
 
 export default function ProfilPage() {
@@ -83,10 +83,11 @@ export default function ProfilPage() {
               .
             </p>
             <p className="profil-about-text">
-              Vous pouvez également apprendre quelque chose de nouveau sur mon{" "}
-              <a href="/blog" className="profil-about-link">
-                blog
+              Pour voir comment je travaille, lisez mes{" "}
+              <a href="/etudes-de-cas" className="profil-about-link">
+                études de cas
               </a>
+              .
             </p>
             <p className="profil-about-text">
               J&apos;aimerais beaucoup découvrir vos idées et collaborer dès que l&apos;occasion

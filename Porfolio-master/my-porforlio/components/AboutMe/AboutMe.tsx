@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { m } from 'framer-motion';
 
 import Statistics from '@/components/AboutMe/Stastics';
 import Connaissance from '@/components/AboutMe/Connaissance';
@@ -21,7 +20,7 @@ const AboutMe: React.FC = () => {
 	 </p>
 
           <p>
-  Développeur <strong>full-stack</strong>, spécialisé en <br />
+  Développeur <strong>full-stack</strong>, notamment avec <br />
   <a href="https://reactjs.org/" className="text-blue-600 hover:underline">React.js
   </a>
   , 
@@ -31,7 +30,7 @@ const AboutMe: React.FC = () => {
   , et &nbsp;
   <a href="https://nodejs.org/" className="text-blue-600 hover:underline">
     Node.js
-  </a>.<br />Je recherche une alternance à partir de <strong>septembre 2026</strong> afin de contribuer à des projets concrets tout en développant mes compétences.
+  </a>.<br />Jeune diplômé d'un <strong>Master développeur Full-Stack</strong>, je recherche un poste pour participer à des projets concrets, du front-end au back-end.
   <br />
   J’aime concevoir des applications web modernes, performantes et centrées sur l’expérience utilisateur.
 </p>

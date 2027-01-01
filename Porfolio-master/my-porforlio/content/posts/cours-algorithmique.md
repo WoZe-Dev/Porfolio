@@ -66,7 +66,7 @@ Une structure de données permet d’organiser et stocker efficacement les donn�
 
 ## 2. La Pile (Stack)
 
-**LIFO** – Le dernier élément ajouté est le premier retiré.  
+**LIFO** - Le dernier élément ajouté est le premier retiré.  
 **Analogie** : Pile d’assiettes.
 
 ### Opérations :
@@ -88,7 +88,7 @@ Une structure de données permet d’organiser et stocker efficacement les donn�
 
 ## 3. La File (Queue)
 
-**FIFO** – Premier entré, premier sorti.  
+**FIFO** - Premier entré, premier sorti.  
 **Analogie** : File d’attente.
 
 ### Opérations :

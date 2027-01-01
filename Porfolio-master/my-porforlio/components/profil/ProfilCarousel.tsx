@@ -27,6 +27,13 @@ const LOGOS_LINE2 = [
   { src: "/github.svg", alt: "GitHub" },
 ];
 
+// Ces logos sont noirs : on les inverse sur fond sombre
+const DARK_LOGOS = ["Next.js", "GitHub", "WordPress"];
+const logoFilter = (alt: string, isDark: boolean) =>
+  isDark && DARK_LOGOS.includes(alt)
+    ? "invert(1) brightness(1.8)"
+    : "none";
+
 export default function ProfilCarousel() {
   const [isDark, setIsDark] = useState(false);
   const [paused1, setPaused1] = useState(false);
@@ -58,10 +65,7 @@ export default function ProfilCarousel() {
                 height={26}
                 style={{
                   objectFit: "contain",
-                  filter:
-                    isDark && (logo.alt === "Next.js" || logo.alt === "GitHub")
-                      ? "invert(1) brightness(1.8)"
-                      : "none",
+                  filter: logoFilter(logo.alt, isDark),
                 }}
                 onError={(e) => {
                   (e.target as HTMLImageElement).style.display = "none";
@@ -89,7 +93,7 @@ export default function ProfilCarousel() {
                 alt={logo.alt}
                 width={26}
                 height={26}
-                style={{ objectFit: "contain" }}
+                style={{ objectFit: "contain", filter: logoFilter(logo.alt, isDark) }}
                 onError={(e) => {
                   (e.target as HTMLImageElement).style.display = "none";
                 }}

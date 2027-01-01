@@ -257,7 +257,7 @@ class TurnOnCommand {
 ## 📘 Ressources utiles
 
 - [Refactoring Guru](https://refactoring.guru)
-- [Design Patterns in JavaScript – freeCodeCamp](https://www.youtube.com/watch?v=tv-_1er1mWI)
+- [Design Patterns in JavaScript - freeCodeCamp](https://www.youtube.com/watch?v=tv-_1er1mWI)
 - Livre : *Design Patterns: Elements of Reusable Object-Oriented Software* (Gang of Four)
 
 

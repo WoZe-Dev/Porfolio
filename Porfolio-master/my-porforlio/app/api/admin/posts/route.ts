@@ -2,11 +2,10 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/authOptions";   // ✅ nouveau chemin
-import fs from "fs";
-import path from "path";
+import { isUsableSlug, listPostSlugs, postExists, slugify, writePost } from "@/lib/posts";
 
 /*---------------------------------------------------------------
-  Exemple : GET  – liste tous les fichiers markdown des articles
+  Exemple : GET  - liste tous les fichiers markdown des articles
 ----------------------------------------------------------------*/
 export async function GET() {
   const session = await getServerSession(authOptions);
@@ -15,14 +14,13 @@ export async function GET() {
     return NextResponse.json({ error: "Not authorized" }, { status: 401 });
   }
 
-  const postsDir = path.join(process.cwd(), "content", "posts");
-  const files = fs.existsSync(postsDir) ? fs.readdirSync(postsDir) : [];
+  const files = listPostSlugs().map((slug) => `${slug}.md`);
 
   return NextResponse.json({ files }, { status: 200 });
 }
 
 /*---------------------------------------------------------------
-  Exemple : POST – crée un nouveau brouillon vide
+  Exemple : POST - crée un nouveau brouillon vide
 ----------------------------------------------------------------*/
 export async function POST(req: Request) {
   const session = await getServerSession(authOptions);
@@ -34,34 +32,31 @@ export async function POST(req: Request) {
   let title = "Nouvel article";
   try {
     const body = await req.json();
-    if (body.title) title = body.title;
+    if (body.title) title = String(body.title);
   } catch {
     return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
   }
-  const slug = title
-    .toString()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .trim()
-    .replace(/[\s\W-]+/g, "-");
+  const slug = slugify(title);
 
-  const postsDir = path.join(process.cwd(), "content", "posts");
-  if (!fs.existsSync(postsDir)) fs.mkdirSync(postsDir, { recursive: true });
-
-  const filePath = path.join(postsDir, `${slug}.md`);
-  if (fs.existsSync(filePath)) {
+  if (!isUsableSlug(slug)) {
+    return NextResponse.json({ error: "Invalid title" }, { status: 400 });
+  }
+  if (postExists(slug)) {
     return NextResponse.json(
       { error: "File already exists" },
       { status: 409 }
     );
   }
 
-  fs.writeFileSync(
-    filePath,
-    `---\ntitle: "${title}"\nsubtitle: ""\ntags: []\ncategory: ""\npublished: false\npublishDate: "${new Date().toISOString()}"\n---\n\n`,
-    "utf-8"
-  );
+  writePost(slug, {
+    title,
+    subtitle: "",
+    description: "",
+    tags: [],
+    category: "",
+    published: false,
+    publishDate: new Date().toISOString(),
+  });
 
   return NextResponse.json({ slug }, { status: 201 });
 }

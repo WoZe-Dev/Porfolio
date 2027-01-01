@@ -8,14 +8,16 @@ import StyledComponentsRegistry from "@/lib/registry";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Ilia Choumitzky - Portfolio | Étudiant en 4ᵉ année d'ingénierie web - Recherche alternance en développement",
-  description: "Étudiant en 4ᵉ année d'ingénierie web, je recherche une alternance en développement web (front-end et back-end). Découvrez mes projets, mes compétences techniques et téléchargez mon CV.",
+  title: "Ilia Choumitzky - Développeur Full-Stack | Portfolio",
+  description: "Jeune diplômé d'un Master Développeur Full-Stack, je recherche un poste en développement web. Découvrez mes projets, mes compétences techniques et téléchargez mon CV.",
   icons: {
     icon: "/icon.svg",
     shortcut: "/icon.svg",
   },
 };
 
+// Exécuté avant le premier affichage, pour ne pas montrer le thème clair puis le sombre
+const themeScript = `try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}`;
 
 export default function RootLayout({
   children,
@@ -23,8 +25,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link
           href="https://fonts.googleapis.com/css2?family=Playwrite+SK:wght@100..400&display=swap"
           rel="stylesheet"
