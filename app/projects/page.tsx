@@ -9,7 +9,7 @@ export default function ProjectsPage() {
       <div className="container bg-white dark:bg-black mx-auto px-4 py-8">
         <div className='flex flex-col items-center md:items-start projet'>
           <h1 className=' dark:text-white h-fit w-fit bg-gradient-to-br from-neutral-900 via-neutral-900/90 to-neutral-900/70 bg-clip-text text-4xl font-semibold leading-tight text-transparent dark:from-neutral-300 dark:via-neutral-300/90 dark:to-neutral-300/70'>
-            Projects
+            Projets
           </h1>
         </div>
 
@@ -17,7 +17,7 @@ export default function ProjectsPage() {
           <ProjectCard
             title="EzTech"
             caseStudy="eztech"
-            image="/eztech.png"
+            image="/vignettes/eztech.webp"
             imageAlt="Page d'accueil d'EzTech"
             tags={["Nuxt", "Express", "Prisma", "PostgreSQL", "MongoDB", "Socket.IO", "Stripe", "Docker"]}
             source="https://github.com/mohed-abbas/eztech"
@@ -32,7 +32,7 @@ export default function ProjectsPage() {
           <ProjectCard
             title="Vexilon Esport"
             caseStudy="vexilon-esport"
-            image="/vexilon-esport.jpg"
+            image="/vignettes/vexilon-esport.webp"
             imageAlt="Page d'accueil du site Vexilon Esport"
             tags={["Next.js", "React", "GSAP", "Tailwind CSS", "Lucide React"]}
             source="https://github.com/wozevalo/vexilon"
@@ -48,7 +48,7 @@ export default function ProjectsPage() {
           <ProjectCard
             title="Palestre"
             caseStudy="palestre"
-            image="/palestre.jpg"
+            image="/vignettes/palestre.webp"
             imageAlt="Illustration antique du projet Palestre"
             tags={["Rust", "Cargo", "TCP", "JSON"]}
             source="https://github.com/mohed-abbas/protjet-rust"
@@ -76,7 +76,7 @@ export default function ProjectsPage() {
           <ProjectCard
             title="WTR-Tourney"
             caseStudy="wtr-tourney"
-            image="/miniature.png"
+            image="/vignettes/wtr-tourney.webp"
             imageAlt="Miniature du projet WTR-Tourney"
             tags={["React", "TypeScript", "Express", "Socket.IO", "SSE", "Prisma", "PostgreSQL"]}
             source="https://github.com/WilsonSan5/wtr-tourney"
@@ -90,7 +90,7 @@ export default function ProjectsPage() {
           <ProjectCard
             title="Hackathon Michelin"
             caseStudy="hackathon-michelin"
-            image="/michelin.jpg"
+            image="/vignettes/hackathon-michelin.webp"
             imageAlt="Application du hackathon Michelin"
             tags={["Next.js", "React", "Express", "Prisma", "Docker"]}
             source="https://github.com/mohed-abbas/leguidemichelin"
@@ -107,7 +107,7 @@ export default function ProjectsPage() {
           <ProjectCard
             title="Collaboration ( Trello )"
             caseStudy="collaboard"
-            image="/kanboard.png"
+            image="/vignettes/collaboard.webp"
             imageAlt="Tableau de tâches de l'application Collaboard"
             tags={["Laravel", "SQL", "JavaScript", "HTML/CSS"]}
             source="https://github.com/mohed-abbas/collaboard"
@@ -120,7 +120,7 @@ export default function ProjectsPage() {
           <ProjectCard
             title="Recherche d'images"
             caseStudy="recherche-images"
-            image="/recherche-img.png"
+            image="/vignettes/recherche-images.webp"
             imageAlt="Outil de recherche d'images"
             tags={["Python", "HTML/CSS", "Javascript"]}
             source="https://github.com/WoZe-Dev/tricycle-research"
@@ -134,7 +134,7 @@ export default function ProjectsPage() {
           <ProjectCard
             title="BetweenUs"
             caseStudy="betweenus"
-            image="/betweenus.png"
+            image="/vignettes/betweenus.webp"
             imageAlt="Galerie photo BetweenUs"
             tags={["Framework / PHP", "SCSS", "Javascript", "Docker"]}
             source="https://github.com/mohedabbas/betweenus"
@@ -146,7 +146,7 @@ export default function ProjectsPage() {
           </ProjectCard>
         </div>
       </div>
-      <Footer/>
+      <Footer />
     </div>
   );
 }

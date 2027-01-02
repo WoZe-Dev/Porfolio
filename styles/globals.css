@@ -16,15 +16,6 @@
   user-select: none;
 }
 
-.justify-between-admin{
-  max-width: none;
-  justify-content: space-between;
-}
-
-.w-full-admin{
-  max-width: none;
-  width: 100%;
-}
 .centrer {
   align-items: center;
 }

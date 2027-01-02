@@ -26,16 +26,16 @@ export default function LastFMCard() {
         width={200}
         height={200}
         className="absolute -bottom-10 -left-14 -z-10 rounded-full blur-2xl"
-        src="https://lastfm.freetls.fastly.net/i/u/770x0/dd330235b9ecf77531534135e44a9108.jpg#dd330235b9ecf77531534135e44a9108"
+        src="https://lastfm.freetls.fastly.net/i/u/300x300/dd330235b9ecf77531534135e44a9108.jpg"
         style={{ color: "transparent" }}
       />
       <Image
-        alt="Fantasma (Versão Gordão do Pc)"
+        alt="Pochette de l'album Louise Attaque"
         loading="lazy"
         width={200}
         height={200}
         className="absolute bottom-13 -left-16 animate-spin overflow-hidden rounded-full animate-duration-[120s]"
-        src="https://lastfm.freetls.fastly.net/i/u/770x0/dd330235b9ecf77531534135e44a9108.jpg#dd330235b9ecf77531534135e44a9108"
+        src="https://lastfm.freetls.fastly.net/i/u/300x300/dd330235b9ecf77531534135e44a9108.jpg"
         style={{ color: "transparent" }}
       />
     </a>

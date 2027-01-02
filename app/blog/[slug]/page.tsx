@@ -4,6 +4,7 @@ import remarkRehype from 'remark-rehype'
 import rehypePrettyCode, { type Options } from 'rehype-pretty-code'
 import rehypeStringify from 'rehype-stringify'
 import { NavbarDemo } from "@/components/navbar-menu"
+import Footer from '@/components/footer'
 import { Clock, Calendar, ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import remarkGfm from 'remark-gfm'
@@ -84,7 +85,7 @@ function PostHeader({ metadata }: { metadata: BlogPostMetadata }) {
             {readingTime && (
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4" />
-                <span>{readingTime} read</span>
+                <span>{readingTime} de lecture</span>
               </div>
             )}
           </div>
@@ -115,13 +116,12 @@ function NotFound() {
       <div className="w-16 h-16 bg-red-950/50 rounded-full flex items-center justify-center">
         <span className="text-2xl">🤔</span>
       </div>
-      <h1 className="text-4xl font-bold text-red-500">Article Not Found</h1>
-      <p className="text-zinc-400"></p>
+      <h1 className="text-4xl font-bold text-red-500">Article introuvable</h1>
       <Link 
         href="/blog" 
         className="mt-4 px-6 py-2 bg-zinc-900 text-zinc-300 rounded-full hover:bg-zinc-800 transition-colors"
       >
-        Back to Blog
+        Retour aux articles
       </Link>
     </div>
   )
@@ -151,7 +151,7 @@ async function getBlogPost(slug: string): Promise<{
   }
 
   const metadata: BlogPostMetadata = {
-    title: data.title || 'Untitled Article',
+    title: data.title || 'Article sans titre',
     subtitle: data.subtitle || '',
     date: formattedDate,
     readingTime: data.readingTime || '',
@@ -187,6 +187,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
       <NavbarDemo />
       <PostHeader metadata={metadata} />
       <PostContent html={content} />
+      <Footer />
     </div>
   )
 }

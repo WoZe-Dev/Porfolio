@@ -5,6 +5,8 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import fs from "fs";
 import path from "path";
+import { clearAttempts, startAttempt } from "./login-limiter";
+import { LOGIN_PAGE, TOO_MANY_ATTEMPTS } from "./login";
 
 /** Lit ADMIN_PASSWORD depuis .env sans expansion des $ par dotenv/Turbopack */
 function readRawHash(): string {
@@ -25,16 +27,20 @@ export const authOptions: NextAuthOptions = {
         email:    { label: "Email",    type: "text" },
         password: { label: "Password", type: "password" },
       },
-      async authorize(credentials) {
+      async authorize(credentials, req) {
         const adminEmail = process.env.ADMIN_EMAIL;
         const adminHash  = readRawHash();
 
-        if (!credentials?.email || !credentials.password) return null;
-        if (credentials.email !== adminEmail || !adminHash) return null;
+        if (!credentials?.email || !credentials.password || !adminEmail || !adminHash) return null;
 
+        const ip = req.headers?.["cf-connecting-ip"] ?? req.headers?.["x-real-ip"] ?? "inconnue";
+        if (!startAttempt(ip)) throw new Error(TOO_MANY_ATTEMPTS);
+
+        // Le mot de passe est vérifié même si l'email est faux : le temps de réponse ne révèle pas l'email
         const isValid = await bcrypt.compare(credentials.password, adminHash);
-        if (!isValid) return null;
+        if (!isValid || credentials.email !== adminEmail) return null;
 
+        clearAttempts(ip);
         return { id: "1", email: adminEmail, role: "admin" };
       },
     }),
@@ -62,7 +68,7 @@ export const authOptions: NextAuthOptions = {
   },
 
   pages: {
-    signIn: "/connexions/login",
+    signIn: LOGIN_PAGE,
   },
 
   secret: process.env.NEXTAUTH_SECRET,

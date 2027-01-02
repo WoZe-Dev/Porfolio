@@ -9,22 +9,12 @@ const nextConfig = {
     },
     // Configuration WebSocket pour HMR
     assetPrefix: process.env.NODE_ENV === 'production' ? '' : undefined,
-    // Optimiser les images
-    images: {
-      remotePatterns: [
-        {
-          protocol: 'https',
-          hostname: 'assets.aceternity.com',
-        },
-        {
-          protocol: 'https',
-          hostname: 'lastfm.freetls.fastly.net',
-        },
-      ],
-      formats: ['image/avif', 'image/webp'],
-      deviceSizes: [640, 750, 828, 1080, 1200],
-      imageSizes: [16, 32, 48, 64, 96, 128, 256],
-    },
+    // Les images de public/ sont déjà au bon format et à la bonne taille :
+    // les convertir à chaque visite prenait plusieurs secondes sur le serveur
+    images: { unoptimized: true },
+    redirects: async () => [
+      { source: '/login', destination: '/connexions/login', permanent: false },
+    ],
     // Optimisations générales
     poweredByHeader: false,
     compress: true,

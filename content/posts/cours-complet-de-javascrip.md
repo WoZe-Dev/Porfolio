@@ -4,7 +4,9 @@ subtitle: "JavaScript"
 tags: ["#JavaScript"]
 category: "JavaScript"
 published: true
+publishDate: "2025-05-19T12:00:00.000Z"
 ---
+
 
 
 
@@ -243,6 +245,7 @@ import { addition } from "./util.js";
 1. Écrire une fonction qui inverse une chaîne.
 2. Créer un compteur cliquable en HTML + JS.
 3. Manipuler un tableau pour extraire les valeurs paires.
+
 
 
 

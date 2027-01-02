@@ -25,13 +25,13 @@ const Statistics: React.FC = () => {
   }, [birthTime]);
 
   const data = [
-    { label: 'My Age', value: preciseAge }, // Mise à jour dynamique de l'âge
-    { label: 'Github Stars', value: '1', icon: 'git.svg' },
-    { label: 'Github Followers', value: '+4', link: 'https://github.com/WoZe-Dev?tab=followers' , icon: 'git.svg'},
-    { label: 'Projet Git ', value: '26' , icon: 'git.svg' },
-    { label: 'Spotify Plays', value: '300' , icon: 'spotify.svg' },
+    { label: 'Mon âge', value: preciseAge }, // Mise à jour dynamique de l'âge
+    { label: 'Étoiles GitHub', value: '1', icon: 'git.svg' },
+    { label: 'Abonnés GitHub', value: '+4', link: 'https://github.com/WoZe-Dev?tab=followers' , icon: 'git.svg'},
+    { label: 'Projets Git', value: '26' , icon: 'git.svg' },
+    { label: 'Écoutes Spotify', value: '300' , icon: 'spotify.svg' },
     {
-      label: 'Top Artist',
+      label: 'Artiste préféré',
       value: 'NF CLOUDS ',
       link: 'https://www.last.fm/music/NF/CLOUDS+(THE+MIXTAPE)',
       icon: 'spotify.svg'
@@ -49,7 +49,7 @@ const Statistics: React.FC = () => {
             <span className="inline-flex dark:text-white items-center gap-2 text-neutral-600">
               {item.label}
               {item.icon && (
-                <Image src={`/${item.icon}`} alt={`${item.label} icon`} width={16} height={16} className="w-4 h-4 " />
+                <Image src={`/${item.icon}`} alt="" width={16} height={16} className="w-4 h-4 " />
               )}
             </span>
             <div className="flex w-full justify-center text-xl lg:justify-start">

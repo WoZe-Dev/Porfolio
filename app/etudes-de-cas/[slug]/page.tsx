@@ -6,20 +6,17 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Github, Globe } from "lucide-react";
 import { NavbarDemo } from "@/components/navbar-menu";
 import Footer from "@/components/footer";
-import { caseStudies } from "@/content/case-studies";
+import { breakSentences, readCaseStudies } from "@/lib/case-studies";
 
 interface CaseStudyPageProps {
   params: { slug: string };
 }
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return caseStudies.map(({ slug }) => ({ slug }));
-}
+// Relit le fichier à chaque visite : une modification est visible tout de suite
+export const dynamic = "force-dynamic";
 
 export function generateMetadata({ params }: CaseStudyPageProps): Metadata {
-  const study = caseStudies.find(({ slug }) => slug === params.slug);
+  const study = readCaseStudies().find(({ slug }) => slug === params.slug);
   if (!study) return {};
   return {
     title: `${study.title} : étude de cas - Ilia Choumitzky`,
@@ -43,6 +40,7 @@ const pagerClass =
   "flex items-center gap-2 text-sm font-semibold text-emerald-700 hover:underline dark:text-emerald-400";
 
 export default function CaseStudyPage({ params }: CaseStudyPageProps) {
+  const caseStudies = readCaseStudies();
   const index = caseStudies.findIndex(({ slug }) => slug === params.slug);
   if (index === -1) notFound();
 
@@ -64,7 +62,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
           <h1 className="mt-1 text-[2rem] font-semibold leading-tight text-neutral-900 dark:text-neutral-100">
             {study.title}
           </h1>
-          <p className="mt-3 text-lg">{study.summary}</p>
+          <p className="mt-3 whitespace-pre-line text-lg">{breakSentences(study.summary)}</p>
 
           <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies">
             {study.tags.map((tag) => (
@@ -92,27 +90,27 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
         </header>
 
         <Section title="Le problème">
-          {study.problem.map((paragraph) => (
-            <p key={paragraph} className="mb-3">
-              {paragraph}
+          {study.problem.map((paragraph, i) => (
+            <p key={i} className="mb-3 whitespace-pre-line">
+              {breakSentences(paragraph)}
             </p>
           ))}
         </Section>
 
         <Section title="Mon rôle">
           <ul className="list-disc space-y-2 pl-5 marker:text-emerald-600">
-            {study.role.map((item) => (
-              <li key={item}>{item}</li>
+            {study.role.map((item, i) => (
+              <li key={i} className="whitespace-pre-line">{breakSentences(item)}</li>
             ))}
           </ul>
         </Section>
 
         <Section title="Les choix techniques">
           <dl className="space-y-5">
-            {study.choices.map((choice) => (
-              <div key={choice.title}>
+            {study.choices.map((choice, i) => (
+              <div key={i}>
                 <dt className="font-semibold text-neutral-900 dark:text-white">{choice.title}</dt>
-                <dd className="mt-1">{choice.text}</dd>
+                <dd className="mt-1 whitespace-pre-line">{breakSentences(choice.text)}</dd>
               </div>
             ))}
           </dl>
@@ -121,14 +119,14 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
         <Section title="La difficulté résolue">
           <div className="rounded-3xl border border-emerald-600/40 bg-emerald-500/5 p-5">
             <h3 className="font-semibold text-neutral-900 dark:text-white">{study.difficulty.title}</h3>
-            <p className="mt-3">{study.difficulty.problem}</p>
-            <p className="mt-3">
+            <p className="mt-3 whitespace-pre-line">{breakSentences(study.difficulty.problem)}</p>
+            <p className="mt-3 whitespace-pre-line">
               <strong className="text-neutral-900 dark:text-white">Solution : </strong>
-              {study.difficulty.solution}
+              {breakSentences(study.difficulty.solution)}
             </p>
-            <p className="mt-3">
+            <p className="mt-3 whitespace-pre-line">
               <strong className="text-neutral-900 dark:text-white">Résultat : </strong>
-              {study.difficulty.result}
+              {breakSentences(study.difficulty.result)}
             </p>
           </div>
         </Section>
@@ -136,15 +134,14 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
         {study.captures.length > 0 && (
           <Section title={study.captures.length > 1 ? "Captures" : "Capture"}>
             <div className="space-y-8">
-              {study.captures.map((capture) => (
-                <figure key={capture.src}>
+              {study.captures.map((capture, i) => (
+                <figure key={i}>
                   <Image
                     src={capture.src}
                     alt={capture.alt}
                     width={capture.width}
                     height={capture.height}
-                    sizes="(max-width: 912px) 100vw, 872px"
-                    className="h-auto w-full rounded-2xl border border-neutral-200 dark:border-neutral-800"
+                    className="h-auto w-full rounded-2xl border border-neutral-200 bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-900"
                   />
                   <figcaption className="mt-2 text-sm text-neutral-500 dark:text-neutral-400">
                     {capture.caption}

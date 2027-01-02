@@ -1,69 +1,37 @@
-export const dynamic = 'force-dynamic'
+import type { Metadata } from "next";
+import Link from "next/link";
+import { readCaseStudies } from "@/lib/case-studies";
 
-import Link from 'next/link'
-import { listPostSlugs, readPost } from '@/lib/posts'
+export const dynamic = "force-dynamic";
 
-export default async function AdminPage() {
-  const posts: any[] = listPostSlugs().map((slug) => ({ ...readPost(slug)?.data, slug }))
+export const metadata: Metadata = { title: "Tableau de bord" };
 
+export default function AdminPage() {
   return (
-    <main className="min-h-screen bg-gray-100 p-8">
-      <header className="flex items-center justify-between-admin mb-8">
-        <h1 className="text-3xl font-bold text-gray-800">Tableau de Bord</h1>
-        <div className="flex items-center space-x-4">
-          <Link href="/" className="text-gray-600 hover:text-gray-800">Retour au site</Link>
-          <Link href="/connexions/posts/new" className="px-4 py-2 text-white bg-blue-600 rounded hover:bg-blue-500">
-            Nouvel article
-          </Link>
-        </div>
-      </header>
+    <main className="mx-auto px-5 py-12">
+      <Link href="/" className="text-sm text-neutral-600 hover:underline dark:text-neutral-400">
+        Retour au site
+      </Link>
+      <h1 className="mb-8 mt-4 text-[2rem] font-semibold leading-tight">Études de cas</h1>
 
-      <section className="bg-white p-6 rounded shadow">
-        <h2 className="text-2xl font-semibold mb-4 text-gray-700">Mes Articles</h2>
-        {posts.length === 0 ? (
-          <p className="text-gray-600">Aucun article trouvé.</p>
-        ) : (
-          <table className="w-full-admin text-left border-collapse">
-            <thead>
-              <tr className="bg-gray-50">
-                <th className="py-3 px-4 font-medium text-gray-700 border-b">Titre</th>
-                <th className="py-3 px-4 font-medium text-gray-700 border-b">Publié</th>
-                <th className="py-3 px-4 font-medium text-gray-700 border-b">Catégorie</th>
-                <th className="py-3 px-4 font-medium text-gray-700 border-b">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {posts.map((post: any) => (
-                <tr key={post.slug} className="hover:bg-gray-50 transition">
-                  <td className="py-3 px-4 border-b font-semibold text-gray-800">{post.title || <i>Sans titre</i>}</td>
-                  <td className="py-3 px-4 border-b">
-                    {post.published ? (
-                      <span className="inline-block px-2 py-1 text-xs font-semibold bg-green-100 text-green-800 rounded">
-                        Publié
-                      </span>
-                    ) : (
-                      <span className="inline-block px-2 py-1 text-xs font-semibold bg-yellow-100 text-yellow-800 rounded">
-                        Brouillon
-                      </span>
-                    )}
-                  </td>
-                  <td className="py-3 px-4 border-b">
-                    {post.category || <span className="text-gray-500 italic">Aucune</span>}
-                  </td>
-                  <td className="py-3 px-4 border-b">
-                    <Link 
-                      href={`/connexions/posts/${post.slug}`} 
-                      className="text-blue-600 hover:text-blue-800 text-sm font-medium transition"
-                    >
-                      Éditer
-                    </Link>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </section>
+      <ul className="divide-y divide-neutral-200 border-y border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800">
+        {readCaseStudies().map((study) => (
+          <li key={study.slug}>
+            <Link
+              href={`/connexions/etudes-de-cas/${study.slug}`}
+              className="group flex items-center gap-5 py-5"
+            >
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold">{study.title}</span>
+                <span className="block text-sm text-neutral-600 dark:text-neutral-400">{study.context}</span>
+              </span>
+              <span className="text-sm font-semibold text-emerald-700 group-hover:underline dark:text-emerald-400">
+                Modifier
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </main>
-  )
+  );
 }

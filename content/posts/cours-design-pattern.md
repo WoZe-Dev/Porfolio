@@ -4,7 +4,9 @@ subtitle: ""
 tags: ["Cours"]
 category: "cours"
 published: true
+publishDate: "2025-10-21T12:00:00.000Z"
 ---
+
 
 
 
@@ -259,6 +261,7 @@ class TurnOnCommand {
 - [Refactoring Guru](https://refactoring.guru)
 - [Design Patterns in JavaScript - freeCodeCamp](https://www.youtube.com/watch?v=tv-_1er1mWI)
 - Livre : *Design Patterns: Elements of Reusable Object-Oriented Software* (Gang of Four)
+
 
 
 

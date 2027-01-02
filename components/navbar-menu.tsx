@@ -38,10 +38,10 @@ function Navbar({ className }: { className?: string }) {
   }, [isMenuOpen]);
 
   const menuItems = [
-    { name: "Home", href: "/", icon: Home },
-    { name: "Projects", href: "/projects", icon: FolderGit2 },
+    { name: "Accueil", href: "/", icon: Home },
+    { name: "Projets", href: "/projects", icon: FolderGit2 },
     { name: "Études de cas", href: "/etudes-de-cas", icon: ScrollText },
-    { name: "Experience", href: "/experience", icon: Briefcase },
+    { name: "Expérience", href: "/experience", icon: Briefcase },
   ];
 
   return (
@@ -169,7 +169,7 @@ function Navbar({ className }: { className?: string }) {
               className="flex items-center space-x-3 px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100/50 dark:hover:bg-gray-800/50 rounded-lg backdrop-blur-sm"
             >
               <ExternalLink className="h-5 w-5" />
-              <span>Github</span>
+              <span>GitHub</span>
             </a>
           </div>
         </div>

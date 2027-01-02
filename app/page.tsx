@@ -7,6 +7,7 @@ import SocialZone from "@/components/profil/SocialZone";
 import CardStackSection from "@/components/profil/CardStackSection";
 import WorkCard from "@/components/profil/WorkCard";
 import ProfilCarousel from "@/components/profil/ProfilCarousel";
+import Footer from "@/components/footer";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -61,7 +62,7 @@ export default function ProfilPage() {
           <div className="profil-about-left">
             <p className="profil-about-label">Développeur Full-Stack</p>
             <p className="profil-about-welcome">
-             👋 Hey,  bienvenue dans mon petit coin du web !
+             👋 Bonjour, bienvenue dans mon petit coin du web !
             </p>
             <p className="profil-about-text">
               Je suis développeur autodidacte spécialisé dans les solutions logicielles.
@@ -89,16 +90,13 @@ export default function ProfilPage() {
               </a>
               .
             </p>
-            <p className="profil-about-text">
-              J&apos;aimerais beaucoup découvrir vos idées et collaborer dès que l&apos;occasion
-              se présente.
-            </p>
           </div>
 
           {/* Work card */}
           <WorkCard />
         </div>
       </main>
+      <Footer />
     </>
   );
 }

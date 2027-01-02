@@ -49,7 +49,7 @@ export default function HeroSection() {
         <div className="absolute left-1/2 top-1/2 w-max -translate-x-1/2 -translate-y-1/2 opacity-50 dark:opacity-30 md:hidden">
           <Image
             src="/Avatar.svg"
-            alt="Deconstructed Robot Light"
+            alt="Avatar illustré"
             loading="lazy"
             width={466}
             height={468}
@@ -58,7 +58,7 @@ export default function HeroSection() {
           />
           <Image
             src="/Avatar.svg"
-            alt="Deconstructed Robot Dark"
+            alt="Avatar illustré"
             loading="lazy"
             width={466}
             height={468}

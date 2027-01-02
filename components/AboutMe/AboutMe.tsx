@@ -41,7 +41,7 @@ const AboutMe: React.FC = () => {
         {/* Boutons */}
         <div className=" dark:bg-black mt-6 flex flex-wrap gap-44">
           <a
-            href="cv.pdf"
+            href="/cv.pdf"
             target="_blank"
             className="inline-flex items-center rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
           >
@@ -62,7 +62,7 @@ const AboutMe: React.FC = () => {
         <div className="w-48 h-48 md:w-64 md:h-64">
           <Image 
             src="/Avatar.svg"
-            alt="Votre Nom"
+            alt="Portrait illustré d'Ilia Choumitzky"
             width={1000}
             height={1000}
             className="bg-white"

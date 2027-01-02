@@ -4,6 +4,7 @@ export const revalidate = 0 // Désactiver le cache
 import Link from "next/link";
 import { Clock, Calendar, FileText } from "lucide-react";
 import { NavbarDemo } from "@/components/navbar-menu";
+import Footer from "@/components/footer";
 import { listPostSlugs, readPublishedPost } from "@/lib/posts";
 
 // Types
@@ -99,6 +100,7 @@ export default function BlogPage() {
             ))}
         </div>
       </main>
+      <Footer />
     </div>
   );
 }

@@ -51,16 +51,6 @@ html.dark {
   border-radius: inherit;
 }
 
-.dark\:bg-neutral-800:is(.dark *){
-
-  background-color: rgb(0 0 0) !important;
-  border-color: rgb(23 23 23 / var(--tw-border-opacity)) !important;
-  --tw-border-opacity: 1 !important;
-  padding-top: 1.75rem !important;
-  padding-bottom: 1.75rem !important;
-
-}
-
 .brightness-\[0\.7\]{
   background-color: white;
     border-radius: 1rem !important;
@@ -72,23 +62,6 @@ html.dark {
   background: white;
     border-radius: 1.0rem;
     border-color: black;
-}
-
-.dark\:bg-neutral-801:is(.dark *){
-  border-width: 0.1em !important;
-
-  background-color: rgb(0 0 0) !important;
-  border-color: rgb(23 23 23 / var(--tw-border-opacity)) !important;
-  --tw-border-opacity: 1 !important;
-  padding-top: 1.75rem !important;
-  padding-bottom: 1.75rem !important;
-  border-radius: 0.75rem;
-  color: white;
-
-}
-
-.footer1{
-  max-width: 58rem !important;
 }
 
 .gap-44{

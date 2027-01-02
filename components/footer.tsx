@@ -1,36 +1,29 @@
-"use client";
+const LINKS = [
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/ilia-choumitzky/" },
+  { name: "GitHub", href: "https://github.com/WoZe-Dev" },
+  { name: "CV", href: "/cv.pdf" },
+];
 
-import { Footer } from "flowbite-react";
-import React from 'react';
-
-
-const AppFooter: React.FC = () => {
+export default function Footer() {
   return (
-    
-    <div className="dark:bg-neutral-800">
-      
-    <Footer container className=" bg-neutral-200 footer1 dark:bg-neutral-801 py-4">
-    
-      <div className="w-full flex flex-col md:flex-row justify-between items-center px-6">
-        <Footer.Copyright
-          href="#"
-          by="voxio"
-          year={new Date().getFullYear()}
-        />
-        
-        <Footer.LinkGroup className="flex space-x-4 mt-2 md:mt-0">
-          <Footer.Link href="/">Home</Footer.Link>
-          <Footer.Link href="/projects">Projects</Footer.Link>
-          <Footer.Link href="/etudes-de-cas">Études de cas</Footer.Link>
-          <Footer.Link href="/experience">Experience</Footer.Link>
-        </Footer.LinkGroup>
-        </div>
-      
-      
-    </Footer>
-    </div>
-    
+    <footer className="bg-white px-5 pb-10 pt-8 text-center dark:bg-black">
+      <ul className="flex justify-center gap-6 text-sm">
+        {LINKS.map(({ name, href }) => (
+          <li key={href}>
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block py-2.5 text-neutral-600 transition-colors hover:text-black dark:text-neutral-400 dark:hover:text-white"
+            >
+              {name}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-xs text-neutral-500 dark:text-neutral-400">
+        © {new Date().getFullYear()} Ilia Choumitzky
+      </p>
+    </footer>
   );
-};
-
-export default AppFooter;
+}

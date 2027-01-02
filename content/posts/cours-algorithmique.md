@@ -4,7 +4,9 @@ subtitle: "Algo"
 tags: []
 category: "Algorithmique"
 published: true
+publishDate: "2025-04-25T12:00:00.000Z"
 ---
+
 
 ## Introduction à l'Algorithmie
 
@@ -237,4 +239,5 @@ Sommets + arêtes
 - [Liste doublement chaînée](https://trinket.io/python/70e2d93c3f4c?showInstructions=true)
 - [Liste circulaire](https://trinket.io/python/7ac8bca62818?showInstructions=true)
 - [Dictionnaires](https://trinket.io/python/50a624c9197b?showInstructions=true)
+
 
